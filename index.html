@@ -47,8 +47,9 @@ a{color:var(--forest2)}
 @media(prefers-reduced-motion:reduce){.steam path{animation:none}html{scroll-behavior:auto}}
 
 /* ---------- Route strip: the trip as one railway line ---------- */
-.route{background:var(--forest);color:#e9efdc;padding:4px 16px 20px;overflow-x:auto;
- -webkit-overflow-scrolling:touch;scrollbar-width:none}
+.route{background:var(--forest);color:#e9efdc;padding:4px 16px 14px;overflow-x:auto;
+ -webkit-overflow-scrolling:touch;scrollbar-width:none;position:sticky;top:0;z-index:30;
+ box-shadow:0 6px 18px rgba(10,42,30,.25)}
 .route::-webkit-scrollbar{display:none}
 .route ol{display:flex;list-style:none;margin:0;padding:10px 4px 0;min-width:560px;position:relative}
 .route ol::before{content:"";position:absolute;left:24px;right:24px;top:17px;height:3px;
@@ -59,6 +60,12 @@ a{color:var(--forest2)}
 .route li.berry::before{border-color:var(--berry);background:var(--berry)}
 .route b{display:block;font-size:14px;color:#fff}
 .route span{color:#b9cbb2;font-size:12px}
+.route a{display:block;text-decoration:none;color:inherit;padding:2px 4px 4px;border-radius:10px;min-height:44px}
+.route a:active{background:rgba(255,255,255,.12)}
+.route li.active::before{background:var(--gold);transform:scale(1.35)}
+.route li.active b{color:var(--gold)}
+.route li.active span{color:#e9efdc}
+.day{scroll-margin-top:118px}
 
 /* ---------- Day stations on a vertical line ---------- */
 main{max-width:760px;margin:0 auto;padding:8px 16px 8px}
@@ -143,19 +150,19 @@ footer{max-width:760px;margin:24px auto 0;padding:16px 20px 8px;color:var(--mute
 
 <nav class="route" aria-label="路線總覽">
  <ol>
-  <li><b>桃園 TPE</b><span>1/3 出發</span></li>
-  <li><b>福岡 FUK</b><span>博多寄行李</span></li>
-  <li><b>由布院</b><span>住一晚</span></li>
-  <li><b>博多</b><span>1/4 回市區</span></li>
-  <li><b>天神</b><span>神社・博物館</span></li>
-  <li class="berry"><b>柳川・太宰府</b><span>採草莓</span></li>
-  <li><b>福岡 FUK</b><span>1/8 回程</span></li>
+  <li data-day="day1"><a href="#day1"><b>桃園 TPE</b><span>1/3 出發</span></a></li>
+  <li data-day="day1"><a href="#day1"><b>福岡 FUK</b><span>博多寄行李</span></a></li>
+  <li data-day="day1"><a href="#day1"><b>由布院</b><span>住一晚</span></a></li>
+  <li data-day="day2"><a href="#day2"><b>博多</b><span>1/4 回市區</span></a></li>
+  <li data-day="day3"><a href="#day3"><b>天神</b><span>神社・博物館</span></a></li>
+  <li data-day="day5" class="berry"><a href="#day5"><b>柳川・太宰府</b><span>採草莓</span></a></li>
+  <li data-day="day6"><a href="#day6"><b>福岡 FUK</b><span>1/8 回程</span></a></li>
  </ol>
 </nav>
 
 <main>
 
-<section class="day">
+<section class="day" id="day1">
  <div class="stop">1</div>
  <div class="day-head"><span class="dnum">Day 1</span><h2>1/3 抵達福岡，進由布院</h2><span class="dow">週日</span></div>
  <p class="where">桃園 → 福岡 → 博多 → 由布院</p>
@@ -184,7 +191,7 @@ footer{max-width:760px;margin:24px auto 0;padding:16px 20px 8px;color:var(--mute
   <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=ETAVIA+Yufuin+Ekimae">地圖</a></div>
 </section>
 
-<section class="day">
+<section class="day" id="day2">
  <div class="stop">2</div>
  <div class="day-head"><span class="dnum">Day 2</span><h2>1/4 由布院散步，回博多</h2><span class="dow">週一</span></div>
  <p class="where">金鱗湖・湯之坪街道・花卉村</p>
@@ -209,7 +216,7 @@ footer{max-width:760px;margin:24px auto 0;padding:16px 20px 8px;color:var(--mute
   <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=VIA+INN+HAKATAGUCHI+EKIMAE">地圖</a></div>
 </section>
 
-<section class="day">
+<section class="day" id="day3">
  <div class="stop">3</div>
  <div class="day-head"><span class="dnum">Day 3</span><h2>1/5 神社、博物館、天神</h2><span class="dow">週二</span></div>
  <p class="where">博多 → 中洲川端 → 天神</p>
@@ -226,14 +233,14 @@ footer{max-width:760px;margin:24px auto 0;padding:16px 20px 8px;color:var(--mute
  </ul>
 </section>
 
-<section class="day">
+<section class="day" id="day4">
  <div class="stop">4</div>
  <div class="day-head"><span class="dnum">Day 4</span><h2>1/6 尚未安排</h2><span class="dow">週三</span></div>
  <div class="empty">這天還空著，之後再補。
   <span class="verified">可以把柳川或太宰府拆一個到這天，1/7 就不用三個點擠一天；西鉄観光きっぷ 2 天有效，剛好覆蓋 1/6–1/7</span></div>
 </section>
 
-<section class="day berry">
+<section class="day berry" id="day5">
  <div class="stop">5</div>
  <div class="day-head"><span class="dnum">Day 5</span><h2>1/7 柳川・太宰府・採草莓</h2><span class="dow">週四</span></div>
  <p class="where">近郊一日 <span class="badge berry">草莓季</span></p>
@@ -249,7 +256,7 @@ footer{max-width:760px;margin:24px auto 0;padding:16px 20px 8px;color:var(--mute
  </ul>
 </section>
 
-<section class="day">
+<section class="day" id="day6">
  <div class="stop">6</div>
  <div class="day-head"><span class="dnum">Day 6</span><h2>1/8 回程</h2><span class="dow">週五</span></div>
  <div class="ticket">
@@ -265,5 +272,22 @@ footer{max-width:760px;margin:24px auto 0;padding:16px 20px 8px;color:var(--mute
 
 
 <footer>時間與安排依現有行程表整理；車次與營業時間出發前再確認一次。</footer>
+<script>
+// highlight the route stop for the day currently on screen
+(function(){
+ var lis=[].slice.call(document.querySelectorAll('.route li[data-day]'));
+ var nav=document.querySelector('.route');
+ function setActive(id){
+  lis.forEach(function(li){li.classList.toggle('active',li.dataset.day===id);});
+  var act=nav.querySelector('li.active');
+  if(act){nav.scrollTo({left:act.offsetLeft-nav.clientWidth/2+act.clientWidth/2,behavior:'smooth'});}
+ }
+ var obs=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting)setActive(e.target.id);});
+ },{rootMargin:'-30% 0px -55% 0px'});
+ document.querySelectorAll('.day[id]').forEach(function(d){obs.observe(d);});
+ setActive('day1');
+})();
+</script>
 </body>
 </html>
